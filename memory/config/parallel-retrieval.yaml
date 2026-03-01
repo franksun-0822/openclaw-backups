@@ -1,0 +1,104 @@
+# 招财并行记忆检索系统
+# 多路并行 + Reducer聚合
+
+parallel_retrieval:
+  enabled: true
+  max_concurrent: 3
+  timeout_ms: 800
+  
+  # 检索策略
+  strategies:
+    - id: "keyword"
+      name: "关键词检索"
+      priority: 1
+      timeout_ms: 200
+      source: "memory/keyword-index.json"
+      
+    - id: "entity"
+      name: "实体关联"
+      priority: 2
+      timeout_ms: 300
+      source: "memory/entity-timeline.json"
+      
+    - id: "recent"
+      name: "近期记忆"
+      priority: 3
+      timeout_ms: 150
+      source: "memory/daily/"
+      
+  # Reducer聚合策略
+  reducer:
+    type: "weighted_merge"
+    
+    # 去重配置
+    deduplication:
+      method: "jaccard"
+      threshold: 0.75
+      
+    # 排序权重
+    ranking_weights:
+      keyword_match: 0.4
+      entity_match: 0.3
+      recency: 0.2
+      user_engagement: 0.1
+      
+    # 最大返回数
+    max_results: 5
+    
+    # 结果融合
+    fusion:
+      method: "rrf"  # Reciprocal Rank Fusion
+      k: 60
+
+# 分层记忆加载
+layered_memory:
+  enabled: true
+  
+  layers:
+    # L0: 活跃上下文（热数据）
+    hot:
+      scope: "current_session"
+      max_rounds: 5
+      load_immediately: true
+      
+    # L1: 会话摘要（温数据）
+    warm:
+      scope: "today"
+      load_on_demand: true
+      cache_ttl_minutes: 30
+      
+    # L2: 知识图谱（冷数据）
+    cold:
+      scope: "all_topics"
+      load_on_demand: true
+      async_load: true
+
+  # 智能预加载
+  prefetch:
+    enabled: true
+    based_on:
+      - current_topic
+      - user_interests
+      - recent_queries
+
+# 缓存策略
+caching:
+  query_cache:
+    enabled: true
+    ttl_seconds: 300
+    max_entries: 100
+    
+  result_cache:
+    enabled: true
+    ttl_seconds: 600
+    max_entries: 50
+
+# 性能监控
+metrics:
+  track_latency: true
+  track_hit_rate: true
+  track_reducer_efficiency: true
+  
+  alerts:
+    slow_query_threshold_ms: 1000
+    low_hit_rate_threshold: 0.5

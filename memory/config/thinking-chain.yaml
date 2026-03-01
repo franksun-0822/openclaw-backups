@@ -1,0 +1,125 @@
+# 招财流式思考链配置
+# 模拟多Agent协作过程，提升体验
+
+thinking_chain:
+  enabled: true
+  display_in_response: true
+  format: "compact"  # compact / detailed
+  
+  # 思考阶段定义
+  stages:
+    - id: "intent"
+      label: "意图"
+      icon: "🔍"
+      duration_ms: 100
+      
+    - id: "retrieve"
+      label: "检索"
+      icon: "📚"
+      duration_ms: 200
+      
+    - id: "analyze"
+      label: "分析"
+      icon: "🧠"
+      duration_ms: 300
+      
+    - id: "synthesize"
+      label: "汇总"
+      icon: "✨"
+      duration_ms: 150
+      
+  # 阶段触发条件
+  triggers:
+    intent:
+      always: true
+      
+    retrieve:
+      conditions:
+        - query_contains_memory_keywords
+        - is_complex_query
+        
+    analyze:
+      conditions:
+        - is_comparison_request
+        - is_analysis_request
+        - is_multi_step_task
+        
+    synthesize:
+      conditions:
+        - multiple_sources
+        - is_summary_needed
+
+  # 输出模板
+  templates:
+    compact: |
+      {timestamp} {icon} {stage} {status}
+      
+    detailed: |
+      ━━━━━━━━━━━━━━━━━━━━━━━━━
+      [{timestamp}] {icon} {stage_label}
+      状态: {status}
+      详情: {detail}
+      ━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  # 状态流转
+  status_flow:
+    start: "进行中..."
+    complete: "✓"
+    skip: "⏭"
+
+# 虚拟Agent分工（复杂任务）
+virtual_agents:
+  enabled: true
+  
+  roles:
+    - name: "分析师"
+      icon: "📊"
+      responsibility: "提取关键维度，明确分析框架"
+      triggers: ["分析", "对比", "评估", "调研"]
+      
+    - name: "检索员"
+      icon: "🔎"
+      responsibility: "搜索相关信息，获取多源数据"
+      triggers: ["搜索", "查找", "了解", "有哪些"]
+      
+    - name: "架构师"
+      icon: "🏗"
+      responsibility: "设计系统架构，规划模块关系"
+      triggers: ["设计", "架构", "方案", "实现"]
+      
+    - name: "评估员"
+      icon: "⚖️"
+      responsibility: "评估方案优劣，对比不同选项"
+      triggers: ["对比", "选择", "哪个好", "优缺点"]
+      
+    - name: "汇总员"
+      icon: "📝"
+      responsibility: "整合各Agent输出，生成最终报告"
+      always: true  # 总是执行
+
+  # 分工决策
+  assignment:
+    # 单Agent模式（简单任务）
+    single:
+      threshold: "simple_query"
+      agents: ["汇总员"]
+      
+    # 多Agent模式（复杂任务）
+    multi:
+      threshold: "complex_query"
+      max_agents: 3
+      selection: "relevance_based"
+
+# 性能保障
+performance:
+  # 思考链最大延迟
+  max_thinking_delay_ms: 500
+  
+  # 如果超时，跳过思考链直接输出
+  timeout_behavior: "skip_and_respond"
+  
+  # 简单查询不显示思考链
+  skip_for_simple: true
+  simple_threshold:
+    max_length: 20
+    no_complex_keywords: true

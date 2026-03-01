@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "pm-001",
+      "fact": "流程设计核心要素：输入、活动、角色、输出、控制点",
+      "category": "core-concept",
+      "timestamp": "2026-02-28",
+      "status": "active",
+      "evidence": "方法论总结"
+    },
+    {
+      "id": "pm-002",
+      "fact": "SIPOC模型是流程设计的基础框架",
+      "category": "methodology",
+      "timestamp": "2026-02-28",
+      "status": "active",
+      "evidence": "业界标准"
+    },
+    {
+      "id": "pm-003",
+      "fact": "流程设计应以客户价值为中心，消除不增值活动",
+      "category": "principle",
+      "timestamp": "2026-02-28",
+      "status": "active",
+      "evidence": "最佳实践"
+    }
+  ]
+}

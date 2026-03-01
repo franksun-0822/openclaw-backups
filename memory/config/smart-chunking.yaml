@@ -1,0 +1,125 @@
+# 智能语义切分配置 v1.0
+# 基于RAG实战经验的文档切分优化
+
+smart_chunking:
+  version: "1.0"
+  enabled: true
+  
+  # 切分策略
+  strategies:
+    # 策略1：Markdown结构切分（优先）
+    markdown:
+      enabled: true
+      priority: 1
+      
+      # 标题层级识别
+      header_patterns:
+        - regex: "^(#{1,6})\\s+(.+)$"
+          levels:
+            1: "主标题"
+            2: "二级标题"
+            3: "三级标题"
+            4+: "细节标题"
+      
+      # 切分规则
+      rules:
+        # 在标题处切分（保持章节完整）
+        split_on_header: true
+        
+        # 最大chunk大小
+        max_chunk_size: 800
+        min_chunk_size: 100
+        
+        # 强制切分点（优先级排序）
+        force_split_separators:
+          - "\n\n\n"  # 空段落
+          - "\n## "   # 二级标题
+          - "\n### "  # 三级标题
+          - "。\n"    # 句子结束
+          - "；\n"    # 分号结束
+      
+      # 上下文增强
+      context_enrichment:
+        # 每个chunk添加上下文路径
+        add_context_path: true
+        path_format: "[{parent} > {current}]"
+        
+        # 添加文档元数据
+        add_metadata:
+          - "source_file"
+          - "timestamp"
+          - "topic"
+    
+    # 策略2：对话内容切分
+    conversation:
+      enabled: true
+      priority: 2
+      
+      # 对话分割标记
+      split_markers:
+        - "用户："
+        - "助手："
+        - "---"
+      
+      # 保留上下文轮数
+      context_rounds: 3
+    
+    # 策略3：代码块切分
+    code:
+      enabled: true
+      priority: 3
+      
+      # 代码块识别
+      code_block_markers:
+        - "```"
+        - "~~~"
+      
+      # 代码块保持完整（不切分）
+      keep_code_blocks_intact: true
+      
+      # 代码块元数据
+      add_code_metadata:
+        - "language"
+        - "file_path"
+        - "function_name"
+
+  # Chunk元数据结构
+  chunk_metadata:
+    required_fields:
+      - id
+      - content
+      - context_path
+      - source_file
+      - timestamp
+      - chunk_type
+    
+    optional_fields:
+      - parent_id
+      - related_chunks
+      - keywords
+      - entities
+
+  # 示例：切分效果对比
+  examples:
+    before:
+      raw: "AI宠物项目已经启动。决定采用本地部署方案。使用Qwen模型而非GPT-4。基于LangChain框架开发。"
+      problem: "按句号切分，丢失上下文关联"
+    
+    after:
+      chunks:
+        - content: "AI宠物项目已经启动，决定采用本地部署方案。"
+          context_path: "[AI宠物项目 > 技术选型]"
+          metadata:
+            entities: ["AI宠物", "本地部署"]
+            
+        - content: "使用Qwen模型而非GPT-4，基于LangChain框架开发。"
+          context_path: "[AI宠物项目 > 技术栈]"
+          metadata:
+            entities: ["Qwen", "LangChain"]
+
+# 使用说明
+usage:
+  1. 优先使用Markdown结构切分（保持章节完整）
+  2. 每个chunk必须带context_path（便于溯源）
+  3. 代码块保持完整不切分
+  4. 对话内容保留上下文轮数

@@ -1,0 +1,128 @@
+# 招财思考链可视化配置 v1.0
+# 轻量级、零性能损耗、自动触发
+
+thinking_chain_visualization:
+  enabled: true
+  version: "1.0"
+  last_updated: "2026-02-27"
+  
+  # 触发策略
+  triggers:
+    # 简单查询 - 跳过思考链
+    simple:
+      max_length: 15
+      keywords: ["好的", "收到", "明白", "ok", "谢谢", "继续", "然后呢"]
+      show_chain: false
+      
+    # 中等复杂度 - 精简思考链
+    medium:
+      max_length: 50
+      keywords: ["查一下", "什么是", "怎么做"]
+      show_chain: true
+      format: "compact"  # 单行格式
+      
+    # 复杂查询 - 完整思考链
+    complex:
+      min_length: 50
+      keywords: ["分析", "对比", "设计", "方案", "调研", "优化", "建议"]
+      show_chain: true
+      format: "full"  # 多行格式
+
+  # 思考阶段定义
+  stages:
+    - id: "intent"
+      icon: "🔍"
+      label: "意图"
+      description: "分析用户请求意图"
+      
+    - id: "context"
+      icon: "📚"
+      label: "上下文"
+      description: "检索相关记忆和背景"
+      
+    - id: "analyze"
+      icon: "🧠"
+      label: "分析"
+      description: "深度分析和推理"
+      
+    - id: "retrieve"
+      icon: "🔎"
+      label: "检索"
+      description: "搜索相关信息"
+      
+    - id: "synthesize"
+      icon: "✨"
+      label: "汇总"
+      description: "整合生成回答"
+      
+    - id: "verify"
+      icon: "✓"
+      label: "校验"
+      description: "检查输出质量"
+
+  # 格式模板
+  formats:
+    # 精简格式 - 单行
+    compact: "[{stages}] → "
+    
+    # 完整格式 - 多行
+    full: |
+      [思考链]
+      {stage_lines}
+      
+    # 极简格式 - 仅图标
+    minimal: "{icons} "
+
+  # 阶段组合（按任务类型）
+  stage_combinations:
+    memory_query:
+      stages: ["intent", "context", "synthesize"]
+      description: "记忆检索类查询"
+      
+    analysis:
+      stages: ["intent", "context", "analyze", "synthesize"]
+      description: "分析类查询"
+      
+    research:
+      stages: ["intent", "retrieve", "analyze", "synthesize", "verify"]
+      description: "调研类查询"
+      
+    code:
+      stages: ["intent", "analyze", "synthesize", "verify"]
+      description: "代码类查询"
+      
+    default:
+      stages: ["intent", "synthesize"]
+      description: "默认通用流程"
+
+  # 性能保障
+  performance:
+    # 思考链生成最大耗时
+    max_generation_time_ms: 50
+    
+    # 超时处理：跳过思考链，直接输出
+    timeout_action: "skip_and_respond"
+    
+    # 缓存常用组合
+    cache_common_patterns: true
+    
+  # 示例输出
+  examples:
+    compact_example: "🔍意图 → 📚上下文 → ✨汇总 → "
+    
+    full_example: |
+      [思考链]
+      🔍 意图    分析用户请求意图
+      📚 上下文  检索相关记忆和背景  
+      🧠 分析    深度分析关键维度
+      ✨ 汇总    整合生成结构化回答
+      
+    medium_example: "[🔍→📚→✨] → "
+
+# 使用说明
+usage:
+  - 简单查询自动跳过（如"好的"、"继续"）
+  - 中等查询显示精简格式（单行）
+  - 复杂查询显示完整格式（多行）
+  - 所有思考链生成耗时 < 50ms
+  - 超时自动降级，不影响响应速度

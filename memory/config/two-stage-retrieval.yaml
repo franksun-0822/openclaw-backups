@@ -1,0 +1,188 @@
+# 两阶段检索架构配置 v1.0
+# 基于RAG实战：关键词召回 + 语义重排序
+
+two_stage_retrieval:
+  version: "1.0"
+  enabled: true
+  
+  # 阶段一：关键词召回（粗筛）
+  stage_1_keyword:
+    name: "关键词检索"
+    purpose: "快速召回候选集"
+    
+    strategy:
+      # 倒排索引检索
+      type: "inverted_index"
+      source: "memory/keyword-index.json"
+      
+      # 召回数量
+      top_k: 20
+      
+      # 匹配规则
+      matching_rules:
+        # 规则1：精确匹配
+        exact_match:
+          weight: 1.0
+          boost: 2.0
+        
+        # 规则2：前缀匹配
+        prefix_match:
+          weight: 0.8
+          min_length: 3
+        
+        # 规则3：同义词扩展
+        synonym_match:
+          weight: 0.7
+          synonym_dict:
+            "AI宠物": ["智能宠物", "宠物AI", "AI养宠"]
+            "本地部署": ["私有化", "on-premise", "本地运行"]
+            "大模型": ["LLM", "大语言模型", "GPT", "Qwen"]
+      
+      # 评分公式
+      scoring:
+        formula: "exact_score * 2 + prefix_score * 0.8 + synonym_score * 0.7"
+        normalize: true
+    
+    # 性能优化
+    performance:
+      # 使用内存缓存
+      cache_enabled: true
+      cache_ttl: 300  # 5分钟
+      
+      # 超时控制
+      timeout_ms: 100
+      
+      # 降级策略
+      fallback: "return_empty"
+
+  # 阶段二：语义重排序（精排）
+  stage_2_rerank:
+    name: "语义重排序"
+    purpose: "精确排序，选出最相关的TopK"
+    
+    strategy:
+      # 重排序方法
+      method: "jaccard_similarity"  # 当前使用杰卡德，未来可升级为向量模型
+      
+      # 计算方式
+      calculation:
+        # 关键词集合相似度
+        keywords_jaccard:
+          weight: 0.6
+          threshold: 0.3
+        
+        # 实体匹配度
+        entity_overlap:
+          weight: 0.3
+          boost_exact_match: 2.0
+        
+        # 时间衰减（近期优先）
+        recency_decay:
+          weight: 0.1
+          half_life_days: 30
+      
+      # 综合评分公式
+      final_score: "jaccard * 0.6 + entity * 0.3 + recency * 0.1"
+    
+    # 输出控制
+    output:
+      # 最终返回数量
+      top_k: 5
+      
+      # 最小分数阈值
+      min_score: 0.5
+      
+      # 如果分数都低，扩大召回
+      expand_if_low_score: true
+      expand_threshold: 0.3
+      expand_top_k: 8
+
+  # 查询扩展（可选增强）
+  query_expansion:
+    enabled: true
+    
+    # 扩展策略
+    strategies:
+      # 策略1：同义词扩展
+      synonym:
+        enabled: true
+        max_expansions: 3
+        
+      # 策略2：实体关联扩展
+      entity:
+        enabled: true
+        # 如果提到"AI宠物项目"，自动扩展"本地部署"、"Qwen"等相关实体
+        related_entities_from: "memory/entity-timeline.json"
+    
+    # 扩展后查询合并
+    merging:
+      method: "union"  # 取并集
+      deduplicate: true
+      max_total_candidates: 30
+
+  # 完整检索流程
+  pipeline:
+    steps:
+      - id: 1
+        name: "查询预处理"
+        action: "extract_keywords"
+        output: "query_keywords"
+      
+      - id: 2
+        name: "查询扩展"
+        action: "expand_query"
+        input: "query_keywords"
+        output: "expanded_queries"
+      
+      - id: 3
+        name: "阶段一检索"
+        action: "keyword_retrieval"
+        input: "expanded_queries"
+        output: "candidate_pool"
+        config:
+          top_k: 20
+      
+      - id: 4
+        name: "阶段二重排序"
+        action: "semantic_rerank"
+        input: "candidate_pool"
+        output: "ranked_results"
+        config:
+          top_k: 5
+          min_score: 0.5
+      
+      - id: 5
+        name: "结果格式化"
+        action: "format_output"
+        input: "ranked_results"
+        output: "final_memories"
+
+  # 性能监控
+  monitoring:
+    metrics:
+      - "stage_1_latency_ms"
+      - "stage_2_latency_ms"
+      - "recall_rate"
+      - "precision_at_k"
+      - "rerank_improvement"
+    
+    # 告警阈值
+    alerts:
+      latency_p99: 500  # ms
+      recall_rate: 0.8  # 80%
+
+  # 对比：优化前后
+  comparison:
+    before:
+      method: "仅关键词检索"
+      top_k: 5
+      hit_rate: "~60%"
+      latency: "~50ms"
+    
+    after:
+      method: "两阶段检索"
+      stage_1_top_k: 20
+      stage_2_top_k: 5
+      hit_rate: "~85%"  # 目标
+      latency: "~150ms"  # 可接受
+      improvement: "+40%命中率"

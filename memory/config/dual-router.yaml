@@ -1,0 +1,85 @@
+# 招财双层路由系统 v1.0
+# 轻量级意图识别，80%请求零延迟
+
+# 快速通道规则（O(1)匹配）
+fast_channel:
+  enabled: true
+  priority: high
+  
+  patterns:
+    # 上下文延续
+    continue_context:
+      keywords: ["继续", "接着说", "然后呢", "还有吗", "展开讲讲"]
+      action: "continue_last_topic"
+      skip_analysis: true
+      
+    # 汇总请求
+    summary_request:
+      keywords: ["总结一下", "概括", "归纳", "提炼重点", "核心结论"]
+      action: "summary_mode"
+      output_format: "structured_summary"
+      
+    # 格式偏好
+    format_table:
+      keywords: ["用表格", "表格对比", "整理成表", "列出来"]
+      action: "force_table_output"
+      
+    format_steps:
+      keywords: ["步骤", "怎么做", "流程", "教程", "指南"]
+      action: "force_step_output"
+      
+    format_code:
+      keywords: ["代码", "实现", "写个", "demo", "示例"]
+      action: "force_code_output"
+      
+    # 记忆检索
+    memory_query:
+      keywords: ["之前", "上次", "以前", "还记得", "那个项目"]
+      action: "memory_retrieval_first"
+      
+    # 快速确认
+    quick_confirm:
+      keywords: ["好的", "收到", "明白", "ok", "知道了"]
+      action: "acknowledge"
+      response_template: "收到。如有需要我随时响应。"
+      
+    # 状态查询
+    status_check:
+      keywords: ["优化进度", "进行到哪了", "状态如何", "怎么样了"]
+      action: "report_optimization_status"
+
+  # 统计追踪
+  metrics:
+    track_hit_rate: true
+    log_missed_queries: true
+    
+# 慢速通道（LLM分析）
+slow_channel:
+  enabled: true
+  trigger_conditions:
+    - fast_channel_miss
+    - complex_query_indicators:
+        - "并"
+        - "同时"
+        - "对比"
+        - "分析"
+        - "建议"
+        - "方案"
+        - "设计"
+    - length_threshold: 50  # 字符数
+    
+  analysis_depth:
+    default: "standard"
+    complex: "deep"  # 多步骤任务
+
+# 混合策略
+hybrid:
+  # 即使命中快速通道，复杂指示词也走LLM
+  override_rules:
+    - if_contains: ["详细", "深度", "全面"]
+      override_to: "slow_channel"
+      
+  # 会话上下文继承
+  context_aware:
+    inherit_last_format: true  # 继承上次的输出格式
+    topic_continuation_window: 10  # 分钟

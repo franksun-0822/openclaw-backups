@@ -1,0 +1,194 @@
+{
+  "index_version": "1.0",
+  "created_at": "2026-02-27T10:42:00+08:00",
+  "index_type": "keyword_inverted_index",
+  "description": "轻量级倒排索引，用于快速记忆检索（零向量依赖）",
+  
+  "keywords": {
+    "AI宠物": {
+      "files": [
+        "memory/areas/topics/ai-pet/summary.md",
+        "memory/daily/2026-02-20.md",
+        "memory/daily/2026-02-22.md"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-25"
+    },
+    "本地部署": {
+      "files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md",
+        "memory/areas/topics/local-deployment/llm-deep-analysis.md",
+        "memory/areas/topics/local-deployment/summary.md"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-27"
+    },
+    "大模型": {
+      "files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md",
+        "memory/areas/topics/local-deployment/llm-deep-analysis.md"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-27"
+    },
+    "LangChain": {
+      "files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md"
+      ],
+      "priority": "medium",
+      "last_updated": "2026-02-27"
+    },
+    "Ollama": {
+      "files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md"
+      ],
+      "priority": "medium",
+      "last_updated": "2026-02-27"
+    },
+    "Qwen": {
+      "files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md"
+      ],
+      "priority": "medium",
+      "last_updated": "2026-02-27"
+    },
+    "Prompt工程": {
+      "files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md",
+        "memory/areas/formulas/output-patterns.md"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-27"
+    },
+    "RAG": {
+      "files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md"
+      ],
+      "priority": "medium",
+      "last_updated": "2026-02-27"
+    },
+    "向量数据库": {
+      "files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md"
+      ],
+      "priority": "medium",
+      "last_updated": "2026-02-27"
+    },
+    "一人创业": {
+      "files": [
+        "memory/daily/2026-02-27.md"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-27"
+    },
+    "蓝海赛道": {
+      "files": [
+        "memory/daily/2026-02-27.md"
+      ],
+      "priority": "medium",
+      "last_updated": "2026-02-27"
+    },
+    "距离度量": {
+      "files": [
+        "memory/areas/topics/oskm/distance-metrics-learning.md"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-27"
+    },
+    "余弦相似度": {
+      "files": [
+        "memory/areas/topics/oskm/distance-metrics-learning.md"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-27"
+    },
+    "杰卡德距离": {
+      "files": [
+        "memory/areas/topics/oskm/distance-metrics-learning.md"
+      ],
+      "priority": "medium",
+      "last_updated": "2026-02-27"
+    },
+    "优化升级": {
+      "files": [
+        "memory/areas/topics/oskm/optimization-execution-plan.md",
+        "memory/areas/topics/oskm/optimization-execution-log.md",
+        "memory/areas/topics/oskm/optimization-status.json"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-27"
+    },
+    "语义检索": {
+      "files": [
+        "memory/areas/topics/oskm/distance-metrics-learning.md"
+      ],
+      "priority": "high",
+      "last_updated": "2026-02-27"
+    }
+  },
+  
+  "entity_timeline": {
+    "AI宠物项目": {
+      "start_date": "2026-02-20",
+      "status": "active",
+      "related_files": [
+        "memory/areas/topics/ai-pet/summary.md"
+      ],
+      "milestones": [
+        {"date": "2026-02-20", "event": "项目启动，确定方向"},
+        {"date": "2026-02-22", "event": "抖音调研完成"},
+        {"date": "2026-02-25", "event": "技术方案确定"}
+      ]
+    },
+    "本地部署方案": {
+      "start_date": "2026-02-27",
+      "status": "active",
+      "related_files": [
+        "memory/areas/topics/local-deployment/llm-deployment-guide.md",
+        "memory/areas/topics/local-deployment/llm-deep-analysis.md"
+      ],
+      "milestones": [
+        {"date": "2026-02-27", "event": "大模型部署指南完成"},
+        {"date": "2026-02-27", "event": "距离度量学习完成"}
+      ]
+    },
+    "招财优化": {
+      "start_date": "2026-02-27",
+      "status": "in_progress",
+      "related_files": [
+        "memory/areas/topics/oskm/optimization-execution-plan.md"
+      ],
+      "milestones": [
+        {"date": "2026-02-27", "event": "Phase 1完成"},
+        {"date": "2026-02-27", "event": "Phase 2启动"}
+      ]
+    }
+  },
+  
+  "stats": {
+    "total_keywords": 16,
+    "total_entities": 3,
+    "total_files_indexed": 15,
+    "last_full_update": "2026-02-27T10:42:00+08:00"
+  },
+  
+  "usage": {
+    "query_examples": [
+      {
+        "query": "之前那个AI宠物项目",
+        "keywords": ["AI宠物"],
+        "expected_files": ["memory/areas/topics/ai-pet/summary.md"]
+      },
+      {
+        "query": "本地部署怎么弄",
+        "keywords": ["本地部署"],
+        "expected_files": ["memory/areas/topics/local-deployment/llm-deployment-guide.md"]
+      },
+      {
+        "query": "余弦相似度是什么",
+        "keywords": ["余弦相似度"],
+        "expected_files": ["memory/areas/topics/oskm/distance-metrics-learning.md"]
+      }
+    ]
+  }
+}
