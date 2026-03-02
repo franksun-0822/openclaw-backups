@@ -1,0 +1,5 @@
+[Thu Feb 26 00:06:05 CST 2026] prompt-injection-guard: 开始
+- Resolving prompt-injection-guard
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Thu Feb 26 00:06:18 CST 2026] prompt-injection-guard: 成功

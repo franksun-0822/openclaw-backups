@@ -1,0 +1,9 @@
+{
+  "name": "skill-template",
+  "version": "1.0.0",
+  "description": "OpenClaw Skill 模板示例",
+  "main": "SKILL.md",
+  "keywords": ["openclaw", "skill", "template"],
+  "author": "OpenClaw Team",
+  "license": "MIT"
+}

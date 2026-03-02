@@ -1,0 +1,245 @@
+#!/bin/bash
+# ClawCamera - 自动化摄像头捕获工作流
+# 用法: clawcamera [命令] [选项]
+
+set -e
+
+# 配置
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_DIR="${HOME}/.clawcamera"
+OUTPUT_DIR="${CONFIG_DIR}/captures"
+LOG_FILE="${CONFIG_DIR}/clawcamera.log"
+PID_FILE="${CONFIG_DIR}/clawcamera.pid"
+
+# CameraRequest 应用路径
+CAMERA_APP="/tmp/CameraRequest.app"
+
+# 初始化
+init() {
+    mkdir -p "$OUTPUT_DIR"
+    mkdir -p "${CONFIG_DIR}/timelapse"
+    touch "$LOG_FILE"
+    echo "$(date): ClawCamera initialized" >> "$LOG_FILE"
+}
+
+# 日志
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"
+}
+
+# 捕获单张图片
+capture() {
+    local output="${1:-$OUTPUT_DIR/capture_$(date +%Y%m%d_%H%M%S).jpg}"
+    local quality="${2:-high}"
+    
+    log "Capturing image to $output (quality: $quality)"
+    
+    # 使用 CameraRequest 应用捕获
+    rm -f /tmp/camera_request_test.jpg
+    open "$CAMERA_APP"
+    
+    # 等待捕获完成
+    local timeout=10
+    local count=0
+    while [ ! -f /tmp/camera_request_test.jpg ] && [ $count -lt $timeout ]; do
+        sleep 1
+        ((count++))
+    done
+    
+    if [ -f /tmp/camera_request_test.jpg ]; then
+        cp /tmp/camera_request_test.jpg "$output"
+        log "Image saved: $output ($(stat -f%z "$output" 2>/dev/null || stat -c%s "$output" 2>/dev/null) bytes)"
+        echo "$output"
+        return 0
+    else
+        log "ERROR: Capture timeout"
+        return 1
+    fi
+}
+
+# 延时摄影
+timelapse() {
+    local interval="${1:-60}"  # 默认 60 秒
+    local count="${2:-0}"      # 0 表示无限
+    local output_dir="${CONFIG_DIR}/timelapse/$(date +%Y%m%d_%H%M%S)"
+    
+    mkdir -p "$output_dir"
+    log "Starting timelapse: interval=${interval}s, count=${count}, output=$output_dir"
+    
+    local i=0
+    while [ $count -eq 0 ] || [ $i -lt $count ]; do
+        local filename=$(printf "%04d.jpg" $i)
+        capture "$output_dir/$filename" >/dev/null
+        ((i++))
+        log "Timelapse frame $i captured"
+        sleep "$interval"
+    done
+    
+    log "Timelapse completed: $output_dir"
+    echo "$output_dir"
+}
+
+# 延时摄影守护进程
+timelapse_daemon() {
+    local interval="${1:-300}"  # 默认 5 分钟
+    
+    if [ -f "$PID_FILE" ]; then
+        log "Timelapse daemon already running (PID: $(cat "$PID_FILE"))"
+        return 1
+    fi
+    
+    log "Starting timelapse daemon (interval: ${interval}s)"
+    
+    (
+        while true; do
+            local output="${OUTPUT_DIR}/auto_$(date +%Y%m%d_%H%M%S).jpg"
+            capture "$output" >/dev/null 2>&1
+            sleep "$interval"
+        done
+    ) &
+    
+    echo $! > "$PID_FILE"
+    log "Timelapse daemon started (PID: $!)"
+}
+
+# 停止守护进程
+stop_daemon() {
+    if [ -f "$PID_FILE" ]; then
+        local pid=$(cat "$PID_FILE")
+        if kill -0 "$pid" 2>/dev/null; then
+            kill "$pid"
+            rm "$PID_FILE"
+            log "Timelapse daemon stopped (PID: $pid)"
+        else
+            log "Timelapse daemon not running"
+            rm "$PID_FILE"
+        fi
+    else
+        log "No timelapse daemon running"
+    fi
+}
+
+# 查看守护进程状态
+daemon_status() {
+    if [ -f "$PID_FILE" ]; then
+        local pid=$(cat "$PID_FILE")
+        if kill -0 "$pid" 2>/dev/null; then
+            log "Timelapse daemon is running (PID: $pid)"
+            ps -p "$pid" -o pid,etime,command
+        else
+            log "Timelapse daemon is dead (stale PID file)"
+            rm "$PID_FILE"
+        fi
+    else
+        log "No timelapse daemon running"
+    fi
+}
+
+# 清理旧文件
+cleanup() {
+    local days="${1:-7}"
+    log "Cleaning up files older than $days days"
+    find "$OUTPUT_DIR" -name "*.jpg" -mtime "+$days" -delete
+    find "${CONFIG_DIR}/timelapse" -type d -mtime "+$days" -exec rm -rf {} \; 2>/dev/null || true
+    log "Cleanup completed"
+}
+
+# 列出捕获的图片
+list() {
+    echo "Recent captures:"
+    ls -lht "$OUTPUT_DIR"/*.jpg 2>/dev/null | head -20 || echo "No captures found"
+    
+    echo ""
+    echo "Timelapse folders:"
+    ls -lht "${CONFIG_DIR}/timelapse" 2>/dev/null | head -10 || echo "No timelapse folders"
+}
+
+# 显示帮助
+show_help() {
+    cat << 'EOF'
+ClawCamera - 自动化摄像头捕获工作流
+
+用法:
+    clawcamera [命令] [选项]
+
+命令:
+    capture [output]        捕获单张图片
+    timelapse [interval] [count]  延时摄影模式
+    daemon [interval]       启动守护进程（定时自动捕获）
+    stop                    停止守护进程
+    status                  查看守护进程状态
+    list                    列出所有捕获的图片
+    cleanup [days]          清理旧文件（默认7天）
+    help                    显示帮助
+
+选项:
+    capture:
+        output              输出文件路径（可选，默认自动生成）
+    
+    timelapse:
+        interval            捕获间隔（秒，默认60）
+        count               捕获次数（0表示无限，默认0）
+    
+    daemon:
+        interval            捕获间隔（秒，默认300）
+
+示例:
+    # 捕获单张图片
+    clawcamera capture ~/Desktop/photo.jpg
+    
+    # 延时摄影：每30秒一张，共100张
+    clawcamera timelapse 30 100
+    
+    # 启动守护进程：每5分钟自动捕获
+    clawcamera daemon 300
+    
+    # 查看状态
+    clawcamera status
+    
+    # 停止守护进程
+    clawcamera stop
+
+输出目录:
+    单张图片: ~/.clawcamera/captures/
+    延时摄影: ~/.clawcamera/timelapse/
+EOF
+}
+
+# 主程序
+main() {
+    init
+    
+    case "${1:-help}" in
+        capture)
+            capture "$2" "$3"
+            ;;
+        timelapse)
+            timelapse "$2" "$3"
+            ;;
+        daemon)
+            timelapse_daemon "$2"
+            ;;
+        stop)
+            stop_daemon
+            ;;
+        status)
+            daemon_status
+            ;;
+        list)
+            list
+            ;;
+        cleanup)
+            cleanup "$2"
+            ;;
+        help|--help|-h)
+            show_help
+            ;;
+        *)
+            echo "Unknown command: $1"
+            show_help
+            exit 1
+            ;;
+    esac
+}
+
+main "$@"

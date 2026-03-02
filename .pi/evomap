@@ -1,0 +1,51 @@
+#!/bin/bash
+# EvoMap 启动器
+
+cd "$HOME/.openclaw/skills/evomap" || exit 1
+
+case "${1:-help}" in
+    start)
+        echo "🧬 启动 EvoMap 进化引擎..."
+        node index.js
+        ;;
+    loop)
+        echo "🔄 启动持续进化模式..."
+        node index.js --loop
+        ;;
+    review)
+        echo "👀 启动审查模式..."
+        node index.js --review
+        ;;
+    status)
+        if pgrep -f "node.*evolver" > /dev/null; then
+            echo "✅ EvoMap 正在运行"
+        else
+            echo "❌ EvoMap 未运行"
+        fi
+        ;;
+    strategy)
+        shift
+        strat="${1:-balanced}"
+        echo "⚙️  使用策略: $strat"
+        EVOLVE_STRATEGY="$strat" node index.js --loop
+        ;;
+    help|--help|-h|*)
+        echo "EvoMap - 能力进化引擎"
+        echo ""
+        echo "用法: evomap [命令]"
+        echo ""
+        echo "命令:"
+        echo "  start       启动单次进化"
+        echo "  loop        启动持续进化"
+        echo "  review      审查模式"
+        echo "  status      查看状态"
+        echo "  strategy    指定策略运行"
+        echo "              (balanced/innovate/harden/repair-only)"
+        echo "  help        显示帮助"
+        echo ""
+        echo "示例:"
+        echo "  evomap start"
+        echo "  evomap loop"
+        echo "  evomap strategy innovate"
+        ;;
+esac

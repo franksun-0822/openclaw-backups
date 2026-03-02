@@ -1,0 +1,191 @@
+#!/bin/bash
+# SmartContext - 智能上下文管理
+# 自动捕获和恢复工作上下文，减少重复设置
+
+CONFIG_DIR="$HOME/.smartcontext"
+CONTEXTS_DIR="$CONFIG_DIR/contexts"
+CURRENT_CONTEXT_FILE="$CONFIG_DIR/current"
+
+# 初始化
+init() {
+    mkdir -p "$CONTEXTS_DIR"
+    if [ ! -f "$CURRENT_CONTEXT_FILE" ]; then
+        echo "default" > "$CURRENT_CONTEXT_FILE"
+    fi
+}
+
+# 获取当前上下文
+get_current() {
+    cat "$CURRENT_CONTEXT_FILE" 2>/dev/null || echo "default"
+}
+
+# 保存当前工作上下文
+save_context() {
+    local name="${1:-$(date +%Y%m%d_%H%M%S)}"
+    local context_file="$CONTEXTS_DIR/$name"
+    
+    echo "💾 保存上下文: $name"
+    
+    # 保存当前目录
+    echo "PWD=$(pwd)" > "$context_file"
+    
+    # 保存环境变量
+    echo "ENV=$(env | grep -E '^(OPENAI|ANTHROPIC|GOOGLE|API)_' | base64)" >> "$context_file"
+    
+    # 保存最近命令
+    echo "HISTORY=$(history | tail -20 | base64)" >> "$context_file"
+    
+    # 保存git分支 (如果在git仓库)
+    if git rev-parse --git-dir >/dev/null 2>&1; then
+        echo "GIT_BRANCH=$(git branch --show-current)" >> "$context_file"
+        echo "GIT_REPO=$(git remote get-url origin 2>/dev/null || echo 'local')" >> "$context_file"
+    fi
+    
+    # 保存已加载的技能
+    echo "LOADED_SKILLS=$(ls ~/.openclaw/workspace/.pi/ 2>/dev/null | tr '\n' ',' | sed 's/,$//')" >> "$context_file"
+    
+    echo "$name" > "$CURRENT_CONTEXT_FILE"
+    echo "✅ 上下文已保存"
+}
+
+# 恢复工作上下文
+restore_context() {
+    local name="${1:-$(get_current)}"
+    local context_file="$CONTEXTS_DIR/$name"
+    
+    if [ ! -f "$context_file" ]; then
+        echo "❌ 上下文不存在: $name"
+        echo "可用上下文:"
+        list_contexts
+        return 1
+    fi
+    
+    echo "🔄 恢复上下文: $name"
+    
+    # 恢复目录
+    local pwd_path=$(grep "^PWD=" "$context_file" | cut -d= -f2-)
+    if [ -n "$pwd_path" ] && [ -d "$pwd_path" ]; then
+        cd "$pwd_path"
+        echo "  📁 目录: $pwd_path"
+    fi
+    
+    # 恢复git分支
+    local git_branch=$(grep "^GIT_BRANCH=" "$context_file" | cut -d= -f2-)
+    if [ -n "$git_branch" ] && git rev-parse --git-dir >/dev/null 2>&1; then
+        git checkout "$git_branch" 2>/dev/null || echo "  ⚠️  分支切换失败: $git_branch"
+        echo "  🌿 分支: $git_branch"
+    fi
+    
+    # 显示上次命令
+    local history_encoded=$(grep "^HISTORY=" "$context_file" | cut -d= -f2-)
+    if [ -n "$history_encoded" ]; then
+        echo "  📜 上次命令:"
+        echo "$history_encoded" | base64 -d | tail -5 | sed 's/^/    /'
+    fi
+    
+    echo "$name" > "$CURRENT_CONTEXT_FILE"
+    echo "✅ 上下文已恢复"
+}
+
+# 列出所有上下文
+list_contexts() {
+    echo "📋 保存的上下文:"
+    for ctx in "$CONTEXTS_DIR"/*; do
+        if [ -f "$ctx" ]; then
+            local name=$(basename "$ctx")
+            local pwd_path=$(grep "^PWD=" "$ctx" | cut -d= -f2-)
+            local git_branch=$(grep "^GIT_BRANCH=" "$ctx" | cut -d= -f2-)
+            local current=""
+            [ "$name" = "$(get_current)" ] && current=" [当前]"
+            
+            printf "  %-20s %s%s\n" "$name" "${git_branch:+🌿 $git_branch }" "$current"
+        fi
+    done
+}
+
+# 删除上下文
+delete_context() {
+    local name="$1"
+    local context_file="$CONTEXTS_DIR/$name"
+    
+    if [ ! -f "$context_file" ]; then
+        echo "❌ 上下文不存在: $name"
+        return 1
+    fi
+    
+    rm "$context_file"
+    echo "✅ 已删除上下文: $name"
+}
+
+# 智能建议
+smart_suggest() {
+    local current_ctx=$(get_current)
+    local context_file="$CONTEXTS_DIR/$current_ctx"
+    
+    if [ -f "$context_file" ]; then
+        local pwd_path=$(grep "^PWD=" "$context_file" | cut -d= -f2-)
+        local git_branch=$(grep "^GIT_BRANCH=" "$context_file" | cut -d= -f2-)
+        
+        # 如果当前目录与保存的不同，提示切换
+        if [ "$pwd" != "$pwd_path" ]; then
+            echo "💡 提示: 你上次在 $pwd_path 工作"
+            echo "   运行: ctx restore $current_ctx"
+        fi
+        
+        # 如果分支不同，提示切换
+        if [ -n "$git_branch" ]; then
+            local current_branch=$(git branch --show-current 2>/dev/null)
+            if [ "$current_branch" != "$git_branch" ]; then
+                echo "💡 提示: 上次工作在 $git_branch 分支"
+            fi
+        fi
+    fi
+}
+
+# 主命令
+main() {
+    init
+    
+    case "${1:-help}" in
+        save)
+            save_context "$2"
+            ;;
+        restore|load)
+            restore_context "$2"
+            ;;
+        list|ls)
+            list_contexts
+            ;;
+        delete|rm)
+            delete_context "$2"
+            ;;
+        suggest)
+            smart_suggest
+            ;;
+        current)
+            get_current
+            ;;
+        help|--help|-h)
+            echo "SmartContext - 智能上下文管理"
+            echo ""
+            echo "用法: ctx [命令] [选项]"
+            echo ""
+            echo "命令:"
+            echo "  save [名称]     保存当前上下文"
+            echo "  restore [名称]  恢复上下文"
+            echo "  list            列出所有上下文"
+            echo "  delete [名称]   删除上下文"
+            echo "  suggest         显示智能建议"
+            echo "  current         显示当前上下文"
+            echo ""
+            echo "示例:"
+            echo "  ctx save project_a"
+            echo "  ctx restore project_a"
+            ;;
+        *)
+            smart_suggest
+            ;;
+    esac
+}
+
+main "$@"

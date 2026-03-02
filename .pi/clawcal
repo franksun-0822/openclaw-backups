@@ -1,0 +1,159 @@
+#!/bin/bash
+# ClawCalendar - Apple 日历自动化（简化版）
+
+show_help() {
+    cat <> 'EOF'
+ClawCalendar - Apple 日历自动化
+
+用法: clawcal [命令] [选项]
+
+命令:
+    list              列出今天的事项
+    add "标题" "时间"  添加事项
+    tomorrow          查看明天的事项
+    search "关键词"   搜索事项
+
+示例:
+    clawcal list
+    clawcal add "会议" "2026-02-25 14:00"
+    clawcal add "买牛奶" "18:00"
+    clawcal tomorrow
+    clawcal search "会议"
+
+EOF
+}
+
+list_events() {
+    osascript <> 'EOF'
+    tell application "Calendar"
+        set todayStart to (current date) - (time of (current date))
+        set todayEnd to todayStart + 1 * days - 1
+        set eventList to {}
+        
+        repeat with cal in calendars
+            set calEvents to (every event of cal whose start date ≥ todayStart and start date ≤ todayEnd)
+            repeat with evt in calEvents
+                set eventTime to time string of (start date of evt)
+                set eventTitle to summary of evt
+                set eventInfo to eventTime & " - " & eventTitle
+                set end of eventList to eventInfo
+            end repeat
+        end repeat
+        
+        if length of eventList > 0 then
+            set AppleScript's text item delimiters to "\n"
+            return eventList as string
+        else
+            return "今天没有日历事项"
+        end if
+    end tell
+EOF
+}
+
+add_event() {
+    local title="$1"
+    local datetime="$2"
+    
+    # 如果只有时间，加上今天的日期
+    if [[ "$datetime" =~ ^[0-9]{2}:[0-9]{2}$ ]]; then
+        local today=$(date +%Y-%m-%d)
+        datetime="$today $datetime"
+    fi
+    
+    osascript << EOF
+    tell application "Calendar"
+        tell calendar "个人"
+            set startDate to date "$datetime"
+            set endDate to startDate + 1 * hours
+            make new event with properties {summary:"$title", start date:startDate, end date:endDate}
+            return "✅ 已添加: $title ($datetime)"
+        end tell
+    end tell
+EOF
+}
+
+search_events() {
+    local keyword="$1"
+    osascript << EOF
+    tell application "Calendar"
+        set eventList to {}
+        set startSearch to (current date) - 30 * days
+        set endSearch to (current date) + 90 * days
+        
+        repeat with cal in calendars
+            set calEvents to (every event of cal whose start date ≥ startSearch and start date ≤ endSearch)
+            repeat with evt in calEvents
+                if summary of evt contains "$keyword" then
+                    set eventInfo to (start date of evt as string) & " - " & (summary of evt)
+                    set end of eventList to eventInfo
+                end if
+            end repeat
+        end repeat
+        
+        if length of eventList > 0 then
+            set AppleScript's text item delimiters to "\n"
+            return eventList as string
+        else
+            return "未找到包含 '$keyword' 的事项"
+        end if
+    end tell
+EOF
+}
+
+main() {
+    case "${1:-help}" in
+        list|ls)
+            echo "📅 今天的日历事项:"
+            echo ""
+            list_events
+            ;;
+        add|new)
+            shift
+            if [ -z "$1" ] || [ -z "$2" ]; then
+                echo "❌ 请提供标题和时间"
+                echo "用法: clawcal add '标题' '时间'"
+                return 1
+            fi
+            add_event "$1" "$2"
+            ;;
+        tomorrow|tm)
+            osascript <> 'EOF'
+            tell application "Calendar"
+                set tomorrowStart to (current date) - (time of (current date)) + 1 * days
+                set tomorrowEnd to tomorrowStart + 1 * days - 1
+                set eventList to {}
+                
+                repeat with cal in calendars
+                    set calEvents to (every event of cal whose start date ≥ tomorrowStart and start date ≤ tomorrowEnd)
+                    repeat with evt in calEvents
+                        set eventTime to time string of (start date of evt)
+                        set eventTitle to summary of evt
+                        set eventInfo to eventTime & " - " & eventTitle
+                        set end of eventList to eventInfo
+                    end repeat
+                end repeat
+                
+                if length of eventList > 0 then
+                    set AppleScript's text item delimiters to "\n"
+                    return eventList as string
+                else
+                    return "明天没有日历事项"
+                end if
+            end tell
+EOF
+            ;;
+        search|find)
+            shift
+            search_events "$1"
+            ;;
+        help|--help|-h)
+            show_help
+            ;;
+        *)
+            echo "未知命令: $1"
+            show_help
+            ;;
+    esac
+}
+
+main "$@"

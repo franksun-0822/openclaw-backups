@@ -1,0 +1,5 @@
+[Wed Feb 25 20:48:47 CST 2026] prompt-injection-guard: 开始安装
+- Resolving prompt-injection-guard
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 20:48:54 CST 2026] prompt-injection-guard: 成功

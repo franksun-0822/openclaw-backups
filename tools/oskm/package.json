@@ -1,0 +1,34 @@
+{
+  "name": "@openclaw/oskm",
+  "version": "1.0.0",
+  "description": "OpenClaw Skill Manager - 统一多 Agent Skills 管理工具",
+  "main": "oskm.js",
+  "bin": {
+    "oskm": "./oskm.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "openclaw",
+    "skill",
+    "agent",
+    "claude",
+    "cursor",
+    "ai",
+    "tool"
+  ],
+  "author": "OpenClaw Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/oskm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/openclaw/oskm/issues"
+  },
+  "homepage": "https://github.com/openclaw/oskm#readme"
+}

@@ -1,0 +1,127 @@
+#!/bin/bash
+# ClawNotes Shortcuts 集成 - 通过 macOS 快捷指令操作备忘录
+
+echo "========================================"
+echo "📱 ClawNotes + 快捷指令集成"
+echo "========================================"
+echo ""
+
+# 检查快捷指令是否可用
+if ! command -v shortcuts &> /dev/null; then
+    echo "⚠️  shortcuts 命令不可用"
+    echo "请确保 macOS 版本支持命令行运行快捷指令 (macOS 12+)"
+    exit 1
+fi
+
+echo "✅ 快捷指令工具可用"
+echo ""
+
+# 列出所有备忘录相关的快捷指令
+echo "可用的备忘录快捷指令:"
+shortcuts list | grep -i "备忘\|note" || echo "  (未找到备忘录相关快捷指令)"
+echo ""
+
+# 创建快捷指令函数
+create_shortcut() {
+    local name="$1"
+    local action="$2"
+    
+    cat > "/tmp/${name}.shortcut" << EOF
+{
+    "actions": [
+        {
+            "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+            "WFWorkflowActionParameters": {
+                "WFTextActionText": "$action"
+            }
+        }
+    ]
+}
+EOF
+    echo "快捷指令模板已创建: /tmp/${name}.shortcut"
+}
+
+# 导出备忘录快捷指令
+create_export_shortcut() {
+    echo "正在创建'导出备忘录'快捷指令..."
+    
+    osascript <> '/EOF'
+    tell application "Shortcuts"
+        activate
+    end tell
+    
+    tell application "System Events"
+        tell process "Shortcuts"
+            -- 等待窗口加载
+            delay 2
+            
+            -- 点击创建新快捷指令
+            -- 注意：实际 UI 操作可能需要根据Shortcuts版本调整
+        end tell
+    end tell
+EOF
+    
+    echo "请在 Shortcuts 应用中手动创建以下快捷指令:"
+    echo ""
+    echo "1. 导出备忘录"
+    echo "   操作序列:"
+    echo "   - 查找备忘录 (按标题筛选)"
+    echo "   - 获取备忘录内容"
+    echo "   - 存储文件 (保存到指定位置)"
+    echo ""
+    echo "2. 批量创建备忘录"
+    echo "   操作序列:"
+    echo "   - 从输入获取文本"
+    echo "   - 拆分为行"
+    echo "   - 为每项创建备忘录"
+    echo ""
+}
+
+# 主菜单
+case "${1:-help}" in
+    list)
+        echo "所有快捷指令:"
+        shortcuts list
+        ;;
+    run)
+        if [ -z "$2" ]; then
+            echo "用法: clawnotes-shortcuts run [快捷指令名称]"
+            exit 1
+        fi
+        echo "运行快捷指令: $2"
+        shortcuts run "$2"
+        ;;
+    create)
+        create_export_shortcut
+        ;;
+    help|--help|-h)
+        cat << 'EOF'
+ClawNotes Shortcuts 集成
+
+用法:
+    clawnotes-shortcuts [命令]
+
+命令:
+    list            列出所有快捷指令
+    run [名称]      运行指定快捷指令
+    create          创建备忘录自动化快捷指令
+    help            显示帮助
+
+示例:
+    # 列出快捷指令
+    clawnotes-shortcuts list
+    
+    # 运行快捷指令
+    clawnotes-shortcuts run "导出备忘录"
+
+注意:
+    此工具需要 macOS 12+ 并启用快捷指令
+
+EOF
+        ;;
+    *)
+        echo "未知命令: $1"
+        echo "运行 'clawnotes-shortcuts help' 查看帮助"
+        exit 1
+        ;;
+esac

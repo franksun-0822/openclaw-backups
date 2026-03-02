@@ -1,0 +1,9 @@
+# AI Assistant Sudo Configuration
+# 允许 AI 助手免密执行 sudo 命令
+# 路径: /etc/sudoers.d/openclaw-ai
+
+# 免密 sudo - 所有命令
+sunhongliang ALL=(ALL) NOPASSWD: ALL
+
+# 或者更安全的方案 - 只允许常用命令
+# sunhongliang ALL=(ALL) NOPASSWD: /usr/bin/apt*, /usr/bin/yum*, /usr/bin/brew, /bin/cp, /bin/mv, /bin/rm, /bin/mkdir, /usr/bin/git, /usr/local/bin/*

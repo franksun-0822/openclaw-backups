@@ -1,0 +1,326 @@
+#!/bin/bash
+# ClawNotes - Apple 备忘录自动化工具
+# 通过 AppleScript 和快捷指令实现备忘录自动化
+
+set -e
+
+# 配置
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOG_FILE="${HOME}/.clawnotes.log"
+
+# 日志函数
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"
+}
+
+# ==================== 备忘录操作 ====================
+
+# 列出所有备忘录
+list_notes() {
+    log "列出所有备忘录..."
+    
+    osascript << 'EOF'
+    tell application "Notes"
+        activate
+        set noteList to {}
+        repeat with eachNote in notes
+            set noteInfo to "标题: " & (name of eachNote) & " | 修改: " & (modification date of eachNote as string)
+            set end of noteList to noteInfo
+        end repeat
+        return noteList as string
+    end tell
+EOF
+}
+
+# 搜索备忘录
+search_notes() {
+    local keyword="$1"
+    log "搜索备忘录: $keyword"
+    
+    osascript << EOF
+    tell application "Notes"
+        activate
+        set searchResults to {}
+        repeat with eachNote in notes
+            set noteTitle to name of eachNote
+            set noteBody to body of eachNote as string
+            if noteTitle contains "$keyword" or noteBody contains "$keyword" then
+                set noteInfo to "标题: " & noteTitle & " | ID: " & (id of eachNote)
+                set end of searchResults to noteInfo
+            end if
+        end repeat
+        if length of searchResults > 0 then
+            return searchResults as string
+        else
+            return "未找到匹配的备忘录"
+        end if
+    end tell
+EOF
+}
+
+# 创建新备忘录
+create_note() {
+    local title="$1"
+    local body="${2:-}"
+    local folder="${3:-}"
+    
+    log "创建备忘录: $title"
+    
+    # 处理换行符
+    body=$(echo "$body" | sed 's/"/\\"/g')
+    
+    osascript << EOF
+    tell application "Notes"
+        activate
+        if "$folder" is not "" then
+            try
+                set targetFolder to folder "$folder"
+            on error
+                make new folder with properties {name:"$folder"}
+                set targetFolder to folder "$folder"
+            end try
+            tell targetFolder
+                make new note with properties {name:"$title", body:"$body"}
+            end tell
+        else
+            make new note with properties {name:"$title", body:"$body"}
+        end if
+        return "✅ 备忘录已创建: $title"
+    end tell
+EOF
+}
+
+# 读取备忘录内容
+read_note() {
+    local title="$1"
+    log "读取备忘录: $title"
+    
+    osascript << EOF
+    tell application "Notes"
+        activate
+        set found to false
+        repeat with eachNote in notes
+            if name of eachNote is "$title" then
+                set noteContent to body of eachNote as string
+                return "标题: " & (name of eachNote) & "\n\n内容:\n" & noteContent
+                set found to true
+                exit repeat
+            end if
+        end repeat
+        if not found then
+            return "❌ 未找到备忘录: $title"
+        end if
+    end tell
+EOF
+}
+
+# 更新备忘录内容
+update_note() {
+    local title="$1"
+    local new_body="$2"
+    
+    log "更新备忘录: $title"
+    
+    # 处理换行符和引号
+    new_body=$(echo "$new_body" | sed 's/"/\\"/g')
+    
+    osascript << EOF
+    tell application "Notes"
+        activate
+        set found to false
+        repeat with eachNote in notes
+            if name of eachNote is "$title" then
+                set body of eachNote to "$new_body"
+                return "✅ 备忘录已更新: $title"
+                set found to true
+                exit repeat
+            end if
+        end repeat
+        if not found then
+            return "❌ 未找到备忘录: $title"
+        end if
+    end tell
+EOF
+}
+
+# 追加内容到备忘录
+append_note() {
+    local title="$1"
+    local content="$2"
+    
+    log "追加内容到备忘录: $title"
+    
+    content=$(echo "$content" | sed 's/"/\\"/g')
+    
+    osascript << EOF
+    tell application "Notes"
+        activate
+        set found to false
+        repeat with eachNote in notes
+            if name of eachNote is "$title" then
+                set oldBody to body of eachNote as string
+                set body of eachNote to oldBody & "\n\n" & "$content"
+                return "✅ 内容已追加到: $title"
+                set found to true
+                exit repeat
+            end if
+        end repeat
+        if not found then
+            return "❌ 未找到备忘录: $title"
+        end if
+    end tell
+EOF
+}
+
+# 删除备忘录
+delete_note() {
+    local title="$1"
+    log "删除备忘录: $title"
+    
+    osascript << EOF
+    tell application "Notes"
+        activate
+        set found to false
+        repeat with eachNote in notes
+            if name of eachNote is "$title" then
+                delete eachNote
+                return "✅ 备忘录已删除: $title"
+                set found to true
+                exit repeat
+            end if
+        end repeat
+        if not found then
+            return "❌ 未找到备忘录: $title"
+        end if
+    end tell
+EOF
+}
+
+# 列出所有文件夹
+list_folders() {
+    log "列出文件夹..."
+    
+    osascript << 'EOF'
+    tell application "Notes"
+        activate
+        set folderList to {}
+        repeat with eachFolder in folders
+            set folderInfo to name of eachFolder
+            set end of folderList to folderInfo
+        end repeat
+        return folderList as string
+    end tell
+EOF
+}
+
+# 创建文件夹
+create_folder() {
+    local name="$1"
+    log "创建文件夹: $name"
+    
+    osascript << EOF
+    tell application "Notes"
+        activate
+        make new folder with properties {name:"$name"}
+        return "✅ 文件夹已创建: $name"
+    end tell
+EOF
+}
+
+# 导出备忘录为文本
+export_note() {
+    local title="$1"
+    local output_path="${2:-${HOME}/Desktop/${title}.txt}"
+    
+    log "导出备忘录到: $output_path"
+    
+    content=$(read_note "$title")
+    echo "$content" > "$output_path"
+    echo "✅ 已导出到: $output_path"
+}
+
+# 显示帮助
+show_help() {
+    cat << 'EOF'
+ClawNotes - Apple 备忘录自动化工具
+
+用法:
+    clawnotes [命令] [参数]
+
+命令:
+    list                    列出所有备忘录
+    search [关键词]         搜索备忘录
+    create [标题] [内容] [文件夹]   创建新备忘录
+    read [标题]             读取备忘录内容
+    update [标题] [内容]    更新备忘录内容
+    append [标题] [内容]    追加内容到备忘录
+    delete [标题]           删除备忘录
+    folders                 列出所有文件夹
+    mkdir [名称]            创建文件夹
+    export [标题] [路径]    导出备忘录为文本文件
+    help                    显示帮助
+
+示例:
+    # 创建备忘录
+    clawnotes create "待办事项" "1. 买牛奶\n2. 去健身房"
+    
+    # 在指定文件夹创建
+    clawnotes create "项目计划" "项目内容..." "工作"
+    
+    # 搜索备忘录
+    clawnotes search "会议"
+    
+    # 追加内容
+    clawnotes append "待办事项" "3. 预约医生"
+    
+    # 导出备忘录
+    clawnotes export "会议记录" ~/Documents/meeting.txt
+
+EOF
+}
+
+# 主程序
+main() {
+    case "${1:-help}" in
+        list)
+            list_notes
+            ;;
+        search)
+            search_notes "$2"
+            ;;
+        create)
+            create_note "$2" "$3" "$4"
+            ;;
+        read)
+            read_note "$2"
+            ;;
+        update)
+            update_note "$2" "$3"
+            ;;
+        append)
+            append_note "$2" "$3"
+            ;;
+        delete)
+            delete_note "$2"
+            ;;
+        folders)
+            list_folders
+            ;;
+        mkdir)
+            create_folder "$2"
+            ;;
+        export)
+            export_note "$2" "$3"
+            ;;
+        help|--help|-h)
+            show_help
+            ;;
+        *)
+            echo "未知命令: $1"
+            show_help
+            exit 1
+            ;;
+    esac
+}
+
+main "$@"

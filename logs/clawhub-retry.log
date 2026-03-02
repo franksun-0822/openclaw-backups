@@ -1,0 +1,147 @@
+[Wed Feb 25 12:04:40 CST 2026] 开始重试 ClawHub 安装...
+[Wed Feb 25 12:04:40 CST 2026] 尝试安装 QMD...
+- Resolving qmd
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 12:04:45 CST 2026] ✅ QMD 安装成功
+[Wed Feb 25 12:04:45 CST 2026] 尝试安装 Prompt Guard...
+- Resolving prompt-injection-guard
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 12:04:51 CST 2026] ✅ Prompt Guard 安装成功
+[Wed Feb 25 12:04:51 CST 2026] 尝试安装 Memory Hygiene...
+- Resolving memory-hygiene
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 12:04:57 CST 2026] ✅ Memory Hygiene 安装成功
+[Wed Feb 25 12:04:57 CST 2026] 重试完成
+[Wed Feb 25 14:06:05 CST 2026] 开始重试 ClawHub 安装...
+[Wed Feb 25 14:06:05 CST 2026] 尝试安装 QMD...
+- Resolving qmd
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 14:06:22 CST 2026] ❌ QMD 安装失败 (可能是速率限制)
+[Wed Feb 25 14:06:22 CST 2026] 尝试安装 Prompt Guard...
+- Resolving prompt-injection-guard
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 14:06:28 CST 2026] ❌ Prompt Guard 安装失败 (可能是速率限制)
+[Wed Feb 25 14:06:28 CST 2026] 尝试安装 Memory Hygiene...
+- Resolving memory-hygiene
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 14:06:34 CST 2026] ❌ Memory Hygiene 安装失败 (可能是速率限制)
+[Wed Feb 25 14:06:34 CST 2026] 尝试安装 Tavily Search...
+- Resolving tavily-search
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 14:06:40 CST 2026] ❌ Tavily Search 安装失败 (可能是速率限制)
+[Wed Feb 25 14:06:40 CST 2026] 尝试安装 ACP Channel Skill...
+- Resolving openclaw-acp-channel-skill
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 14:06:45 CST 2026] ❌ ACP Channel Skill 安装失败 (可能是速率限制)
+[Wed Feb 25 14:06:45 CST 2026] 重试完成
+[Wed Feb 25 16:06:14 CST 2026] 开始重试 ClawHub 安装...
+[Wed Feb 25 16:06:14 CST 2026] 尝试安装 QMD...
+- Resolving qmd
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 16:06:22 CST 2026] ❌ QMD 安装失败 (可能是速率限制)
+[Wed Feb 25 16:06:22 CST 2026] 尝试安装 Prompt Guard...
+- Resolving prompt-injection-guard
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 16:06:28 CST 2026] ❌ Prompt Guard 安装失败 (可能是速率限制)
+[Wed Feb 25 16:06:28 CST 2026] 尝试安装 Memory Hygiene...
+- Resolving memory-hygiene
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 16:06:34 CST 2026] ❌ Memory Hygiene 安装失败 (可能是速率限制)
+[Wed Feb 25 16:06:34 CST 2026] 尝试安装 Tavily Search...
+- Resolving tavily-search
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 16:06:39 CST 2026] ❌ Tavily Search 安装失败 (可能是速率限制)
+[Wed Feb 25 16:06:39 CST 2026] 尝试安装 ACP Channel Skill...
+- Resolving openclaw-acp-channel-skill
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 16:06:45 CST 2026] ❌ ACP Channel Skill 安装失败 (可能是速率限制)
+[Wed Feb 25 16:06:45 CST 2026] 重试完成
+[Wed Feb 25 18:05:25 CST 2026] 开始重试 ClawHub 安装...
+[Wed Feb 25 18:05:25 CST 2026] 尝试安装 QMD...
+- Resolving qmd
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 18:05:31 CST 2026] ❌ QMD 安装失败 (可能是速率限制)
+[Wed Feb 25 18:05:31 CST 2026] 尝试安装 Prompt Guard...
+- Resolving prompt-injection-guard
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 18:05:36 CST 2026] ❌ Prompt Guard 安装失败 (可能是速率限制)
+[Wed Feb 25 18:05:36 CST 2026] 尝试安装 Memory Hygiene...
+- Resolving memory-hygiene
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 18:05:42 CST 2026] ❌ Memory Hygiene 安装失败 (可能是速率限制)
+[Wed Feb 25 18:05:42 CST 2026] 尝试安装 Tavily Search...
+- Resolving tavily-search
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 18:05:47 CST 2026] ❌ Tavily Search 安装失败 (可能是速率限制)
+[Wed Feb 25 18:05:47 CST 2026] 尝试安装 ACP Channel Skill...
+- Resolving openclaw-acp-channel-skill
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 18:05:52 CST 2026] ❌ ACP Channel Skill 安装失败 (可能是速率限制)
+[Wed Feb 25 18:05:52 CST 2026] 重试完成
+[Wed Feb 25 20:30:52 CST 2026] 开始重试 ClawHub 安装...
+[Wed Feb 25 20:30:52 CST 2026] 尝试安装 QMD...
+- Resolving qmd
+✔ OK. Installed qmd -> /Users/sunhongliang/.openclaw/workspace/skills/qmd
+[Wed Feb 25 20:31:06 CST 2026] ✅ QMD 安装成功
+[Wed Feb 25 20:31:06 CST 2026] 尝试安装 Prompt Guard...
+- Resolving prompt-injection-guard
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 20:31:20 CST 2026] ❌ Prompt Guard 安装失败 (可能是速率限制)
+[Wed Feb 25 20:31:20 CST 2026] 尝试安装 Memory Hygiene...
+- Resolving memory-hygiene
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 20:31:28 CST 2026] ❌ Memory Hygiene 安装失败 (可能是速率限制)
+[Wed Feb 25 20:31:28 CST 2026] 尝试安装 Tavily Search...
+- Resolving tavily-search
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 20:31:34 CST 2026] ❌ Tavily Search 安装失败 (可能是速率限制)
+[Wed Feb 25 20:31:34 CST 2026] 尝试安装 ACP Channel Skill...
+- Resolving openclaw-acp-channel-skill
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 20:31:40 CST 2026] ❌ ACP Channel Skill 安装失败 (可能是速率限制)
+[Wed Feb 25 20:31:40 CST 2026] 重试完成
+[Wed Feb 25 22:08:42 CST 2026] 开始重试 ClawHub 安装...
+[Wed Feb 25 22:08:42 CST 2026] ℹ️ QMD 已存在，跳过
+[Wed Feb 25 22:08:42 CST 2026] 尝试安装 Prompt Guard...
+- Resolving prompt-injection-guard
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 22:08:48 CST 2026] ❌ Prompt Guard 安装失败 (可能是速率限制)
+[Wed Feb 25 22:08:48 CST 2026] 尝试安装 Memory Hygiene...
+- Resolving memory-hygiene
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 22:08:54 CST 2026] ❌ Memory Hygiene 安装失败 (可能是速率限制)
+[Wed Feb 25 22:08:54 CST 2026] 尝试安装 Tavily Search...
+- Resolving tavily-search
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 22:09:01 CST 2026] ❌ Tavily Search 安装失败 (可能是速率限制)
+[Wed Feb 25 22:09:01 CST 2026] 尝试安装 ACP Channel Skill...
+- Resolving openclaw-acp-channel-skill
+✖ Rate limit exceeded
+Error: Rate limit exceeded
+[Wed Feb 25 22:09:08 CST 2026] ❌ ACP Channel Skill 安装失败 (可能是速率限制)
+[Wed Feb 25 22:09:08 CST 2026] 重试完成

@@ -1,0 +1,220 @@
+#!/bin/bash
+# ClawCamera Web - 摄像头 Web 界面
+# 启动一个本地 Web 服务器查看和控制摄像头
+
+PORT="${1:-8768}"
+CONFIG_DIR="${HOME}/.clawcamera"
+OUTPUT_DIR="${CONFIG_DIR}/captures"
+
+cd "$OUTPUT_DIR" 2>/dev/null || mkdir -p "$OUTPUT_DIR"
+
+cat << 'HTML'
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClawCamera Web</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        h1 { color: #4CAF50; }
+        .controls {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background: #45a049; }
+        button:disabled { background: #666; }
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+        .status.active { background: #4CAF50; }
+        .status.inactive { background: #f44336; }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .image-card {
+            background: #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .image-card:hover { transform: scale(1.02); }
+        .image-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .image-info {
+            padding: 10px;
+            font-size: 12px;
+            color: #aaa;
+        }
+        .preview {
+            background: #2a2a2a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .preview img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 5px;
+        }
+        .log {
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📸 ClawCamera Web</h1>
+    
+    <div class="controls">
+        <h3>控制面板</h3>
+        <button onclick="capture()">📷 立即捕获</button>
+        <button onclick="toggleDaemon()" id="daemonBtn">⏱️ 启动守护进程</button>
+        <button onclick="refreshGallery()">🔄 刷新图库</button>
+        <button onclick="cleanup()">🗑️ 清理旧文件</button>
+        <span id="daemonStatus" class="status inactive">已停止</span>
+    </div>
+    
+    <div class="preview" id="preview">
+        <p>点击"立即捕获"查看预览</p>
+    </div>
+    
+    <h3>图片库</h3>
+    <div class="gallery" id="gallery">
+        <!-- 图片将动态加载 -->
+    </div>
+    
+    <div class="log" id="log">
+        <div>系统就绪...</div>
+    </div>
+    
+    <script>
+        let daemonRunning = false;
+        
+        function log(msg) {
+            const logEl = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            logEl.innerHTML += `<div>[${time}] ${msg}</div>`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+        
+        async function capture() {
+            log('正在捕获图片...');
+            try {
+                const response = await fetch('/api/capture', { method: 'POST' });
+                const data = await response.json();
+                if (data.success) {
+                    log(`✅ 捕获成功: ${data.filename}`);
+                    showPreview(data.path);
+                    refreshGallery();
+                } else {
+                    log(`❌ 捕获失败: ${data.error}`);
+                }
+            } catch (e) {
+                log(`❌ 错误: ${e.message}`);
+            }
+        }
+        
+        function showPreview(path) {
+            document.getElementById('preview').innerHTML = 
+                `<img src="${path}?t=${Date.now()}" alt="Preview">`;
+        }
+        
+        async function toggleDaemon() {
+            const btn = document.getElementById('daemonBtn');
+            const status = document.getElementById('daemonStatus');
+            
+            if (daemonRunning) {
+                log('正在停止守护进程...');
+                await fetch('/api/daemon/stop', { method: 'POST' });
+                daemonRunning = false;
+                btn.textContent = '⏱️ 启动守护进程';
+                status.textContent = '已停止';
+                status.className = 'status inactive';
+                log('守护进程已停止');
+            } else {
+                log('正在启动守护进程...');
+                await fetch('/api/daemon/start', { method: 'POST' });
+                daemonRunning = true;
+                btn.textContent = '⏹️ 停止守护进程';
+                status.textContent = '运行中';
+                status.className = 'status active';
+                log('守护进程已启动');
+            }
+        }
+        
+        async function refreshGallery() {
+            log('正在刷新图库...');
+            try {
+                const response = await fetch('/api/gallery');
+                const images = await response.json();
+                const gallery = document.getElementById('gallery');
+                gallery.innerHTML = images.map(img => `
+                    <div class="image-card">
+                        <img src="${img.path}" alt="${img.name}" loading="lazy"
+                             onclick="showPreview('${img.path}')"
+                             style="cursor: pointer;">
+                        <div class="image-info">
+                            ${img.name}<br>
+                            ${img.size} | ${img.date}
+                        </div>
+                    </div>
+                `).join('');
+                log(`✅ 图库已刷新 (${images.length} 张图片)`);
+            } catch (e) {
+                log(`❌ 刷新失败: ${e.message}`);
+            }
+        }
+        
+        async function cleanup() {
+            log('正在清理旧文件...');
+            try {
+                await fetch('/api/cleanup', { method: 'POST' });
+                log('✅ 清理完成');
+                refreshGallery();
+            } catch (e) {
+                log(`❌ 清理失败: ${e.message}`);
+            }
+        }
+        
+        // 初始化
+        refreshGallery();
+        setInterval(refreshGallery, 30000); // 每30秒自动刷新
+    </script>
+</body>
+</html>
+HTML

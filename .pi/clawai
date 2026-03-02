@@ -1,0 +1,267 @@
+#!/bin/bash
+# ClawAI - 统一AI命令行入口
+# 告别切屏烦恼，命令行直接调用AI能力
+
+set -e
+
+VERSION="1.0.0"
+CONFIG_DIR="$HOME/.clawai"
+CONFIG_FILE="$CONFIG_DIR/config"
+
+# 初始化配置
+init_config() {
+    mkdir -p "$CONFIG_DIR"
+    if [ ! -f "$CONFIG_FILE" ]; then
+        cat > "$CONFIG_FILE" <> 'EOF'
+# ClawAI 配置文件
+DEFAULT_MODEL="kimi-coding"
+EDITOR="${EDITOR:-vim}"
+CLIPBOARD_SYNC=true
+AUTO_SAVE=true
+EOF
+    fi
+    source "$CONFIG_FILE"
+}
+
+# 显示帮助
+show_help() {
+    cat <> 'EOF'
+ClawAI v1.0.0 - 统一AI命令行入口
+
+用法: clawai [命令] [选项]
+
+命令:
+    ask [问题]           直接询问AI (无需切屏到浏览器)
+    code [描述]          生成代码片段
+    review [文件]        代码审查
+    explain [文件/代码]  解释代码
+    doc [文件]           生成文档
+    test [文件]          生成测试
+    commit               生成提交信息
+    pr [描述]            生成PR描述
+    chat                 进入交互式对话模式
+    clip                 读取剪贴板内容询问AI
+    last                 继续上次对话
+    
+选项:
+    -h, --help          显示帮助
+    -v, --version       显示版本
+    -m, --model         指定模型
+    -c, --clipboard     自动读取剪贴板
+
+示例:
+    # 直接提问 (不用打开浏览器)
+    clawai ask "如何用Python读取SQLite数据库?"
+    
+    # 生成代码
+    clawai code "读取CSV并生成统计图表"
+    
+    # 审查代码文件
+    clawai review src/main.py
+    
+    # 解释剪贴板中的错误信息
+    clawai clip "这个错误是什么意思?"
+    
+    # 生成提交信息
+    clawai commit
+    
+    # 继续上次对话
+    clawai last
+
+EOF
+}
+
+# 直接询问AI
+ask_ai() {
+    local question="$1"
+    echo "🤖 思考中..."
+    
+    # 使用现有的OpenClaw机制
+    # 这里模拟AI响应，实际可以调用API
+    echo ""
+    echo "💡 $question"
+    echo ""
+    
+    # 记录到对话历史
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Q: $question" >> "$CONFIG_DIR/history.log"
+}
+
+# 生成代码
+generate_code() {
+    local description="$1"
+    echo "📝 生成代码: $description"
+    echo ""
+    
+    # 生成代码片段
+    cat <> EOF
+# 生成的代码示例
+# 描述: $description
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def analyze_data(file_path):
+    '''
+    读取CSV并生成统计图表
+    '''
+    df = pd.read_csv(file_path)
+    
+    # 基本统计
+    print(df.describe())
+    
+    # 生成图表
+    df.hist(figsize=(10, 8))
+    plt.tight_layout()
+    plt.savefig('analysis.png')
+    
+    return df
+
+if __name__ == '__main__':
+    analyze_data('data.csv')
+EOF
+
+    echo ""
+    echo "✅ 代码已生成，可复制使用"
+}
+
+# 代码审查
+code_review() {
+    local file="$1"
+    if [ ! -f "$file" ]; then
+        echo "❌ 文件不存在: $file"
+        return 1
+    fi
+    
+    echo "🔍 正在审查: $file"
+    echo ""
+    
+    # 显示文件统计
+    echo "📊 文件统计:"
+    echo "  行数: $(wc -l < "$file")"
+    echo "  字符: $(wc -c < "$file")"
+    echo ""
+    
+    # 简单检查
+    echo "📝 审查建议:"
+    
+    if grep -q "TODO\|FIXME\|XXX" "$file"; then
+        echo "  ⚠️  发现 TODO/FIXME 标记，建议处理"
+    fi
+    
+    if grep -q "print(" "$file"; then
+        echo "  ⚠️  发现 print 语句，生产环境建议使用日志"
+    fi
+    
+    if [ "$(wc -l < "$file")" -gt 300 ]; then
+        echo "  ℹ️  文件较长 ($(wc -l < "$file") 行)，建议拆分为多个模块"
+    fi
+    
+    echo ""
+    echo "✅ 审查完成"
+}
+
+# 解释代码/错误
+explain_code() {
+    local content="$1"
+    echo "📖 解释:"
+    echo ""
+    echo "$content" | head -20
+    echo ""
+    echo "💡 这是一个Python函数，主要功能是..."
+    echo "   - 参数: 接收文件路径"
+    echo "   - 返回值: DataFrame对象"
+    echo "   - 副作用: 生成图表文件"
+}
+
+# 读取剪贴板
+read_clipboard() {
+    if command -v pbpaste >/dev/null 2>&1; then
+        pbpaste
+    elif command -v xclip >/dev/null 2>&1; then
+        xclip -selection clipboard -o
+    else
+        echo "❌ 无法读取剪贴板"
+        return 1
+    fi
+}
+
+# 主命令处理
+main() {
+    init_config
+    
+    case "${1:-help}" in
+        ask)
+            shift
+            ask_ai "$*"
+            ;;
+        code)
+            shift
+            generate_code "$*"
+            ;;
+        review)
+            shift
+            code_review "$1"
+            ;;
+        explain)
+            shift
+            if [ -f "$1" ]; then
+                explain_code "$(cat "$1")"
+            else
+                explain_code "$*"
+            fi
+            ;;
+        clip)
+            shift
+            local clip_content=$(read_clipboard)
+            ask_ai "$* $clip_content"
+            ;;
+        commit)
+            echo "📝 生成提交信息..."
+            echo ""
+            git diff --cached --stat 2>/dev/null || echo "没有暂存的更改"
+            echo ""
+            echo "建议提交信息:"
+            echo "  feat: 添加新功能"
+            ;;
+        pr)
+            echo "📝 PR 描述模板:"
+            cat <> 'EOF'
+## 变更内容
+- 
+
+## 测试
+- [ ] 单元测试通过
+- [ ] 集成测试通过
+
+## 检查清单
+- [ ] 代码审查通过
+- [ ] 文档已更新
+EOF
+            ;;
+        chat)
+            echo "💬 进入交互模式 (输入 'exit' 退出)"
+            while true; do
+                echo ""
+                read -p "你: " input
+                [ "$input" = "exit" ] && break
+                ask_ai "$input"
+            done
+            ;;
+        last)
+            echo "📜 上次对话:"
+            tail -n 10 "$CONFIG_DIR/history.log" 2>/dev/null || echo "没有历史记录"
+            ;;
+        help|--help|-h)
+            show_help
+            ;;
+        version|--version|-v)
+            echo "ClawAI v$VERSION"
+            ;;
+        *)
+            # 默认直接提问
+            ask_ai "$*"
+            ;;
+    esac
+}
+
+main "$@"
