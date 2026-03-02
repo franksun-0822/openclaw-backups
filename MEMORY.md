@@ -16,6 +16,14 @@ _三层记忆系统 · Layer 3 - 长期隐性知识_
   "timestamp": "2026-02-20",
   "status": "active",
   "evidence": "多次询问AI宠物、本地部署、Vibe Coding相关内容"
+},
+{
+  "id": "user-permissions-001",
+  "fact": "已授予招财本机完全权限：屏幕录制+辅助功能+键盘鼠标控制",
+  "category": "permissions",
+  "timestamp": "2026-03-01",
+  "status": "active",
+  "evidence": "微信读书自动阅读、Obsidian文件操作已成功执行"
 }
 ```
 

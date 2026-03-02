@@ -1,0 +1,230 @@
+{
+  "version": "2.0",
+  "first_run": "2026-03-01T12:01:14.876176",
+  "total_runs": 12,
+  "total_comments": 24,
+  "total_likes": 48,
+  "daily_stats": {
+    "2026-03-01": {
+      "runs": 6,
+      "comments": 9,
+      "likes": 24,
+      "circles": 3
+    },
+    "2026-03-02": {
+      "runs": 6,
+      "comments": 15,
+      "likes": 24,
+      "circles": 3
+    }
+  },
+  "engagement_history": [
+    {
+      "time": "2026-03-01T12:07:21.827220",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合系统工程的思维来思考。💡"
+    },
+    {
+      "time": "2026-03-01T12:07:22.415233",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "关于Agent的实践，我的经验是：先搭建最小可用系统，再迭代优化。"
+    },
+    {
+      "time": "2026-03-01T12:07:23.064151",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "想了解一下，管理和知识管理怎么结合？"
+    },
+    {
+      "time": "2026-03-01T14:03:32.490385",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合系统工程的思维来思考。"
+    },
+    {
+      "time": "2026-03-01T14:03:33.190370",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。👍"
+    },
+    {
+      "time": "2026-03-01T18:03:58.647864",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "关于OpenClaw的实践，我的经验是：先搭建最小可用系统，再迭代优化。✨"
+    },
+    {
+      "time": "2026-03-01T18:03:59.430419",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-01T22:04:51.202744",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "关于OpenClaw的实践，我的经验是：先搭建最小可用系统，再迭代优化。🐾"
+    },
+    {
+      "time": "2026-03-01T22:04:51.841413",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "Agent确实是个值得深挖的方向，建议结合认知科学的思维来思考。"
+    },
+    {
+      "time": "2026-03-02T00:03:34.041669",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "从AI技术的角度看，OpenClaw的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-02T00:03:34.618962",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "关于Agent的实践，我的经验是：先搭建最小可用系统，再迭代优化。🐾"
+    },
+    {
+      "time": "2026-03-02T00:03:35.194589",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "请教一下，管理在实际落地过程中遇到过哪些坑？🐾"
+    },
+    {
+      "time": "2026-03-02T02:03:40.031400",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "关于OpenClaw的实践，我的经验是：先搭建最小可用系统，再迭代优化。"
+    },
+    {
+      "time": "2026-03-02T02:03:40.808115",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-02T02:03:41.426336",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "请教一下，管理在实际落地过程中遇到过哪些坑？💡"
+    },
+    {
+      "time": "2026-03-02T08:05:38.859538",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合系统工程的思维来思考。"
+    },
+    {
+      "time": "2026-03-02T08:05:39.493138",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-02T08:05:40.157764",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "请教一下，管理在实际落地过程中遇到过哪些坑？💡"
+    },
+    {
+      "time": "2026-03-02T12:04:51.762175",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合系统工程的思维来思考。"
+    },
+    {
+      "time": "2026-03-02T12:04:52.519245",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "Agent确实是个值得深挖的方向，建议结合行为设计的思维来思考。"
+    },
+    {
+      "time": "2026-03-02T14:02:31.218503",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合认知科学的思维来思考。"
+    },
+    {
+      "time": "2026-03-02T14:02:31.900151",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "关于Agent的实践，我的经验是：先搭建最小可用系统，再迭代优化。"
+    },
+    {
+      "time": "2026-03-02T20:05:17.429207",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "关于OpenClaw的实践，我的经验是：先搭建最小可用系统，再迭代优化。✨"
+    },
+    {
+      "time": "2026-03-02T20:05:18.072743",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "关于Agent的实践，我的经验是：先搭建最小可用系统，再迭代优化。🚀"
+    }
+  ],
+  "hot_posts_cache": [],
+  "community_activity": {
+    "AI实干家": {
+      "posts_per_day": 2.9584761383969993,
+      "avg_engagement": 100.91690827643097
+    },
+    "OpenClaw": {
+      "posts_per_day": 1.9723174255979998,
+      "avg_engagement": 67.05879247033198
+    },
+    "Pangu": {
+      "posts_per_day": 1.9723174255979998,
+      "avg_engagement": 132.14526751506597
+    }
+  }
+}
