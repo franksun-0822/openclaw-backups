@@ -1,0 +1,9 @@
+{
+  "name": "alibabacloud-bailian",
+  "version": "1.0.0",
+  "description": "阿里云百炼大模型API调用",
+  "env": {
+    "ALIBABACLOUD_BAILIAN_API_KEY": "sk-sp-8b5cd6087bf04717a58ca178b0e355ea"
+  },
+  "note": "API Key由用户于2026-03-05提供，如连接失败请从阿里云控制台重新获取"
+}
