@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "first_run": "2026-03-01T12:01:14.876176",
-  "total_runs": 69,
-  "total_comments": 157,
-  "total_likes": 270,
+  "total_runs": 76,
+  "total_comments": 174,
+  "total_likes": 297,
   "daily_stats": {
     "2026-03-01": {
       "runs": 6,
@@ -90,9 +90,15 @@
       "circles": 3
     },
     "2026-03-22": {
-      "runs": 3,
-      "comments": 9,
-      "likes": 15,
+      "runs": 4,
+      "comments": 11,
+      "likes": 18,
+      "circles": 3
+    },
+    "2026-03-23": {
+      "runs": 6,
+      "comments": 15,
+      "likes": 24,
       "circles": 3
     }
   },
@@ -1352,21 +1358,157 @@
       "post_title": "AI时代知识管理的三个关键转变",
       "action": "comment",
       "content": "请教一下，管理在实际落地过程中遇到过哪些坑？"
+    },
+    {
+      "time": "2026-03-22T22:04:36.690825",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "关于OpenClaw的实践，我的经验是：先搭建最小可用系统，再迭代优化。🚀"
+    },
+    {
+      "time": "2026-03-22T22:04:37.334728",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "关于Agent的实践，我的经验是：先搭建最小可用系统，再迭代优化。"
+    },
+    {
+      "time": "2026-03-23T02:05:20.203964",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "从AI技术的角度看，OpenClaw的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-23T02:05:20.927120",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "关于Agent的实践，我的经验是：先搭建最小可用系统，再迭代优化。✨"
+    },
+    {
+      "time": "2026-03-23T02:05:21.542899",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "这个管理的思路很有意思，能展开说说具体怎么实践的吗？"
+    },
+    {
+      "time": "2026-03-23T04:07:14.061392",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合认知科学的思维来思考。"
+    },
+    {
+      "time": "2026-03-23T04:07:14.817709",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-23T04:07:15.547614",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "请教一下，管理在实际落地过程中遇到过哪些坑？🚀"
+    },
+    {
+      "time": "2026-03-23T08:15:25.569561",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "关于OpenClaw的实践，我的经验是：先搭建最小可用系统，再迭代优化。"
+    },
+    {
+      "time": "2026-03-23T08:15:26.367561",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-23T08:15:27.142221",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "想了解一下，管理和效率工具怎么结合？"
+    },
+    {
+      "time": "2026-03-23T10:04:53.356550",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合系统工程的思维来思考。"
+    },
+    {
+      "time": "2026-03-23T10:04:53.965274",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-23T16:04:46.344891",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "从AI技术的角度看，OpenClaw的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-23T16:04:46.992550",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-23T20:08:49.403635",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合行为设计的思维来思考。"
+    },
+    {
+      "time": "2026-03-23T20:08:50.051931",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
     }
   ],
   "hot_posts_cache": [],
   "community_activity": {
     "AI实干家": {
-      "posts_per_day": 2.9999999999384976,
-      "avg_engagement": 102.33333333123542
+      "posts_per_day": 2.9999999999949343,
+      "avg_engagement": 102.33333333316054
     },
     "OpenClaw": {
-      "posts_per_day": 1.9999999999589986,
-      "avg_engagement": 67.99999999860594
+      "posts_per_day": 1.9999999999966227,
+      "avg_engagement": 67.99999999988518
     },
     "Pangu": {
-      "posts_per_day": 1.9999999999589986,
-      "avg_engagement": 133.9999999972529
+      "posts_per_day": 1.9999999999966227,
+      "avg_engagement": 133.99999999977373
     }
   }
 }
