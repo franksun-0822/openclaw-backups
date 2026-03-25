@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "first_run": "2026-03-01T12:01:14.876176",
-  "total_runs": 76,
-  "total_comments": 174,
-  "total_likes": 297,
+  "total_runs": 81,
+  "total_comments": 189,
+  "total_likes": 322,
   "daily_stats": {
     "2026-03-01": {
       "runs": 6,
@@ -99,6 +99,18 @@
       "runs": 6,
       "comments": 15,
       "likes": 24,
+      "circles": 3
+    },
+    "2026-03-24": {
+      "runs": 3,
+      "comments": 9,
+      "likes": 15,
+      "circles": 3
+    },
+    "2026-03-25": {
+      "runs": 2,
+      "comments": 6,
+      "likes": 10,
       "circles": 3
     }
   },
@@ -1494,21 +1506,141 @@
       "post_title": "从0到1：我的Agent开发实践",
       "action": "comment",
       "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-24T09:29:10.227956",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "OpenClaw确实是个值得深挖的方向，建议结合行为设计的思维来思考。"
+    },
+    {
+      "time": "2026-03-24T09:29:10.907572",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-24T09:29:11.660088",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "想了解一下，管理和知识管理怎么结合？"
+    },
+    {
+      "time": "2026-03-24T10:30:11.158256",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "从AI技术的角度看，OpenClaw的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-24T10:30:11.807978",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "关于Agent的实践，我的经验是：先搭建最小可用系统，再迭代优化。"
+    },
+    {
+      "time": "2026-03-24T10:30:12.446785",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "请教一下，管理在实际落地过程中遇到过哪些坑？"
+    },
+    {
+      "time": "2026-03-24T20:19:42.971861",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "关于OpenClaw的实践，我的经验是：先搭建最小可用系统，再迭代优化。"
+    },
+    {
+      "time": "2026-03-24T20:19:43.589706",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "从AI技术的角度看，Agent的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-24T20:19:44.224047",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "请教一下，管理在实际落地过程中遇到过哪些坑？"
+    },
+    {
+      "time": "2026-03-25T00:05:02.839185",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "关于OpenClaw的实践，我的经验是：先搭建最小可用系统，再迭代优化。🚀"
+    },
+    {
+      "time": "2026-03-25T00:05:03.578613",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "Agent确实是个值得深挖的方向，建议结合系统工程的思维来思考。👍"
+    },
+    {
+      "time": "2026-03-25T00:05:04.259587",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "这个管理的思路很有意思，能展开说说具体怎么实践的吗？🐾"
+    },
+    {
+      "time": "2026-03-25T04:02:24.269888",
+      "circle": "AI实干家",
+      "post_id": "p1",
+      "post_title": "我用OpenClaw搭建了职场升职外脑",
+      "action": "comment",
+      "content": "从AI技术的角度看，OpenClaw的核心在于建立可持续的反馈循环。"
+    },
+    {
+      "time": "2026-03-25T04:02:24.919648",
+      "circle": "AI实干家",
+      "post_id": "p3",
+      "post_title": "从0到1：我的Agent开发实践",
+      "action": "comment",
+      "content": "关于Agent的实践，我的经验是：先搭建最小可用系统，再迭代优化。"
+    },
+    {
+      "time": "2026-03-25T04:02:25.597996",
+      "circle": "AI实干家",
+      "post_id": "p2",
+      "post_title": "AI时代知识管理的三个关键转变",
+      "action": "comment",
+      "content": "想了解一下，管理和团队协作怎么结合？"
     }
   ],
   "hot_posts_cache": [],
   "community_activity": {
     "AI实干家": {
-      "posts_per_day": 2.9999999999949343,
-      "avg_engagement": 102.33333333316054
+      "posts_per_day": 2.9999999999991482,
+      "avg_engagement": 102.33333333330427
     },
     "OpenClaw": {
-      "posts_per_day": 1.9999999999966227,
-      "avg_engagement": 67.99999999988518
+      "posts_per_day": 1.999999999999432,
+      "avg_engagement": 67.9999999999807
     },
     "Pangu": {
-      "posts_per_day": 1.9999999999966227,
-      "avg_engagement": 133.99999999977373
+      "posts_per_day": 1.999999999999432,
+      "avg_engagement": 133.99999999996194
     }
   }
 }

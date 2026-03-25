@@ -1,0 +1,222 @@
+{
+  "schema_version": "3.0",
+  "schema_name": "graph-memory-triple",
+  "last_distilled": "2026-03-24T13:44:06.434Z",
+  "distillation_stats": {
+    "total_facts": 3,
+    "active_facts": 3,
+    "superseded_facts": 0,
+    "compression_ratio": 0.4
+  },
+  "items": [
+    {
+      "id": "pm-001",
+      "triple": {
+        "subject": {
+          "type": "FACT",
+          "name": "流程设计核心要素：输..."
+        },
+        "predicate": {
+          "type": "related_to",
+          "confidence": 0.85
+        },
+        "object": {
+          "type": "VALUE",
+          "name": "入、活动、角色、输出、控制点",
+          "value": "入、活动、角色、输出、控制点"
+        }
+      },
+      "content": {
+        "statement": "流程设计核心要素：输入、活动、角色、输出、控制点",
+        "context": "方法论总结",
+        "source": {
+          "type": "migration",
+          "reference": "v2.0:pm-001"
+        }
+      },
+      "metadata": {
+        "created_at": "2026-02-28T00:00:00+08:00",
+        "updated_at": "2026-03-24T13:44:06.433Z",
+        "session_id": "migration-v3",
+        "access_count": 0,
+        "last_accessed": null
+      },
+      "lifecycle": {
+        "status": "active",
+        "superseded_by": null,
+        "valid_from": "2026-02-28",
+        "valid_until": null,
+        "ttl_days": 365
+      },
+      "distillation": {
+        "original_tokens": 24,
+        "distilled_tokens": 15,
+        "compression_ratio": 0.4,
+        "extracted_from": [
+          "v2.0:pm-001"
+        ],
+        "merge_count": 0
+      },
+      "tags": [
+        "core-concept",
+        "migrated"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "pm-002",
+      "triple": {
+        "subject": {
+          "type": "CONCEPT",
+          "name": "SIPOC模型"
+        },
+        "predicate": {
+          "type": "is_a",
+          "confidence": 0.85
+        },
+        "object": {
+          "type": "VALUE",
+          "name": "流程设计的基础框架",
+          "value": "流程设计的基础框架"
+        }
+      },
+      "content": {
+        "statement": "SIPOC模型是流程设计的基础框架",
+        "context": "业界标准",
+        "source": {
+          "type": "migration",
+          "reference": "v2.0:pm-002"
+        }
+      },
+      "metadata": {
+        "created_at": "2026-02-28T00:00:00+08:00",
+        "updated_at": "2026-03-24T13:44:06.434Z",
+        "session_id": "migration-v3",
+        "access_count": 0,
+        "last_accessed": null
+      },
+      "lifecycle": {
+        "status": "active",
+        "superseded_by": null,
+        "valid_from": "2026-02-28",
+        "valid_until": null,
+        "ttl_days": 365
+      },
+      "distillation": {
+        "original_tokens": 17,
+        "distilled_tokens": 11,
+        "compression_ratio": 0.4,
+        "extracted_from": [
+          "v2.0:pm-002"
+        ],
+        "merge_count": 0
+      },
+      "tags": [
+        "methodology",
+        "migrated"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "pm-003",
+      "triple": {
+        "subject": {
+          "type": "CONCEPT",
+          "name": "流程设计应以客户价值"
+        },
+        "predicate": {
+          "type": "related_to",
+          "confidence": 0.85
+        },
+        "object": {
+          "type": "VALUE",
+          "name": "为中心，消除不增值活动",
+          "value": "为中心，消除不增值活动"
+        }
+      },
+      "content": {
+        "statement": "流程设计应以客户价值为中心，消除不增值活动",
+        "context": "最佳实践",
+        "source": {
+          "type": "migration",
+          "reference": "v2.0:pm-003"
+        }
+      },
+      "metadata": {
+        "created_at": "2026-02-28T00:00:00+08:00",
+        "updated_at": "2026-03-24T13:44:06.434Z",
+        "session_id": "migration-v3",
+        "access_count": 0,
+        "last_accessed": null
+      },
+      "lifecycle": {
+        "status": "active",
+        "superseded_by": null,
+        "valid_from": "2026-02-28",
+        "valid_until": null,
+        "ttl_days": 365
+      },
+      "distillation": {
+        "original_tokens": 21,
+        "distilled_tokens": 13,
+        "compression_ratio": 0.4,
+        "extracted_from": [
+          "v2.0:pm-003"
+        ],
+        "merge_count": 0
+      },
+      "tags": [
+        "principle",
+        "migrated"
+      ],
+      "priority": 1
+    }
+  ],
+  "entity_index": {
+    "FACT:流程设计核心要素：输...": [
+      "pm-001"
+    ],
+    "CONCEPT:SIPOC模型": [
+      "pm-002"
+    ],
+    "CONCEPT:流程设计应以客户价值": [
+      "pm-003"
+    ]
+  },
+  "relation_graph": {
+    "nodes": [
+      {
+        "id": "pm-001",
+        "type": "FACT",
+        "name": "流程设计核心要素：输..."
+      },
+      {
+        "id": "pm-002",
+        "type": "CONCEPT",
+        "name": "SIPOC模型"
+      },
+      {
+        "id": "pm-003",
+        "type": "CONCEPT",
+        "name": "流程设计应以客户价值"
+      }
+    ],
+    "edges": [
+      {
+        "source": "pm-001",
+        "predicate": "related_to",
+        "target": "入、活动、角色、输出、控制点"
+      },
+      {
+        "source": "pm-002",
+        "predicate": "is_a",
+        "target": "流程设计的基础框架"
+      },
+      {
+        "source": "pm-003",
+        "predicate": "related_to",
+        "target": "为中心，消除不增值活动"
+      }
+    ]
+  }
+}
